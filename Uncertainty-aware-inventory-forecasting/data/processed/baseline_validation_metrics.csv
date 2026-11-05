@@ -1,0 +1,2 @@
+Model,Evaluation,MAE,RMSE,WAPE_percent,Rows_evaluated
+Seasonal Naive (7-day lag),Validation,45.671140350877195,58.97013888996493,39.838442856640036,11400

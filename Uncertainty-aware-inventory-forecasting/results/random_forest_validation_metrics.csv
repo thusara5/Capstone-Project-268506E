@@ -1,0 +1,2 @@
+Model,Evaluation,MAE,RMSE,WAPE_percent,Rows_evaluated
+Random Forest,Validation,33.907370617976895,44.42400374172929,29.577033470267683,11400
