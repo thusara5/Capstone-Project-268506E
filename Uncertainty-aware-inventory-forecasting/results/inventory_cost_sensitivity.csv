@@ -1,0 +1,19 @@
+Policy,Holding_Exposure_Unit_Days,Unfulfilled_Demand_Units,Shortage_Penalty_to_Holding_Cost_Ratio,Illustrative_Relative_Cost,Selected_Policy
+Traditional 28-Day Moving Average,3964195.500000001,133475,1,4097670.500000001,True
+Point Forecast (P50),4264876.5,84071,1,4348947.5,False
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,1,6371087.0,False
+Traditional 28-Day Moving Average,3964195.500000001,133475,5,4631570.500000001,True
+Point Forecast (P50),4264876.5,84071,5,4685231.5,False
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,5,6417727.0,False
+Traditional 28-Day Moving Average,3964195.500000001,133475,10,5298945.500000001,False
+Point Forecast (P50),4264876.5,84071,10,5105586.5,True
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,10,6476027.0,False
+Traditional 28-Day Moving Average,3964195.500000001,133475,20,6633695.500000001,False
+Point Forecast (P50),4264876.5,84071,20,5946296.5,True
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,20,6592627.0,False
+Traditional 28-Day Moving Average,3964195.500000001,133475,50,10637945.5,False
+Point Forecast (P50),4264876.5,84071,50,8468426.5,False
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,50,6942427.0,True
+Traditional 28-Day Moving Average,3964195.500000001,133475,100,17311695.5,False
+Point Forecast (P50),4264876.5,84071,100,12671976.5,False
+Uncertainty-Aware (Calibrated Upper Bound),6359427.0,11660,100,7525427.0,True
