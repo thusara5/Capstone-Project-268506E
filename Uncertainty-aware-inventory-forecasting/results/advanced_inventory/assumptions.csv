@@ -1,0 +1,2 @@
+Intervening_Lead_Days,Arrival_Offset_Days,Review_Days,Protection_Days,Holding_Weight,Shortage_Weight,Initial_Stock_Assumption,Holding_Basis,Demand_Model
+6,7,1,7,1,20,Raw inventory at first origin treated as closing stock; no outstanding orders,Closing stock unit-days,Lost sales; no backorders

@@ -1,30 +1,30 @@
-
-# Python virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
 # Python cache
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
 
-# Jupyter temporary files
-.ipynb_checkpoints/
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Local environment variables and secrets
-.env
-.env.*
-
-# Dataset files
-data/raw/*
-!data/raw/.gitkeep
-
-
-# Generated results
-
-!results/.gitkeep
-
-# Editor and OS files
+# IDE settings
 .vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
 .DS_Store
 Thumbs.db
