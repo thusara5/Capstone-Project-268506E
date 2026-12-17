@@ -14,6 +14,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT))
+from decision_utils import recommendation
+
 KEYS = ['Store ID', 'Product ID']
 POLICIES = ['Traditional', 'Point_P50', 'Uncertainty_Aware']
 
@@ -61,7 +65,7 @@ def simulate(raw,pred,holding=1.,shortage=20.,lead=6):
                 target={'Traditional':float(f.Traditional_Target),'Point_P50':median,'Uncertainty_Aware':upper}[policy]
                 safety=upper-median if policy=='Uncertainty_Aware' else 0.
                 outstanding=sum(pipeline.values()); position=stock+outstanding
-                order=max(0,math.ceil(target-position))
+                _, _, _, order = recommendation(target, target, 0, stock, outstanding)
                 due=origin+pd.Timedelta(days=lead+1)
                 if order: pipeline[due]+=order
                 opening=stock; received=pipeline.pop(day,0.); available=opening+received

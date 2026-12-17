@@ -16,6 +16,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT))
+from decision_utils import ordered_quantiles, calibration_adjustment
+
 CAT = ['Store ID', 'Product ID', 'Category', 'Region', 'Seasonality']
 NUM = ['day_of_week', 'month', 'day_sin', 'day_cos', 'demand_lag_1', 'demand_lag_7', 'demand_lag_14', 'demand_lag_28', 'rolling_mean_7', 'rolling_mean_28']
 FEATURES = CAT + NUM
@@ -79,13 +83,11 @@ def main():
     def predict_quantiles(frame):
         raw = np.column_stack([models[n].predict(frame[FEATURES]) for n in QUANTILES])
         crossings = int(np.sum(np.any(np.diff(raw,axis=1)<0,axis=1)))
-        return np.maximum(0,np.sort(raw,axis=1)),crossings
+        return ordered_quantiles(raw),crossings
     vp, vc = predict_quantiles(val)
     tp, tc = predict_quantiles(test)
     yv, yt = val.Target_7D.to_numpy(), test.Target_7D.to_numpy()
-    scores = np.maximum(vp[:,0]-yv,yv-vp[:,2])
-    rank = min(len(scores), math.ceil((len(scores)+1)*.8))
-    adjustment = max(0.,float(np.sort(scores)[rank-1]))
+    adjustment = calibration_adjustment(vp, yv)
     lower, upper = np.maximum(0,tp[:,0]-adjustment),tp[:,2]+adjustment
     rf = np.maximum(0,models['Random_Forest'].predict(test[FEATURES]))
     baseline = test.Seasonal_Naive.to_numpy()

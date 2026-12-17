@@ -9,6 +9,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT))
+from decision_utils import evaluate_scenarios
+
 BUFFERS=[0,.25,.5,.75,1,1.25,1.5]
 HOLDING=[.5,1,2,5]
 SHORTAGE=[1,5,10,20,50,100]
@@ -41,7 +45,7 @@ def main():
             x['Illustrative_Cost']=h*x.Holding_Exposure_Unit_Days+s*x.Unfulfilled
             scenarios.append(x)
             for target in [0]+TARGETS:
-                eligible=x[x.Fill_Rate_Percent>=target].sort_values(['Illustrative_Cost','Fill_Rate_Percent','Policy'],ascending=[True,False,True])
+                _, eligible = evaluate_scenarios(x, h, s, target)
                 row={'Holding_Weight':h,'Shortage_Weight':s,'Target_Fill_Rate':target,'Feasible':not eligible.empty}
                 if not eligible.empty: row.update(eligible.iloc[0][['Policy','Buffer_Multiplier','Fill_Rate_Percent','Average_On_Hand','Illustrative_Cost']].to_dict())
                 choices.append(row)
