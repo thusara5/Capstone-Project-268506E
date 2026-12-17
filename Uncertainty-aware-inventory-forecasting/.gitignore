@@ -11,20 +11,15 @@ __pycache__/
 # Testing cache
 .pytest_cache/
 .coverage
-htmlcov/
 
-# IDE settings
-.vscode/
-.idea/
+# Jupyter checkpoints
+.ipynb_checkpoints/
 
-# Environment variables and secrets
+# Sensitive information
 .env
 .streamlit/secrets.toml
 
 # Temporary files
-*.tmp
-*.log
-
-# Operating system files
 .DS_Store
 Thumbs.db
+*.log
